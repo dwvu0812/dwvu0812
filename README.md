@@ -21,7 +21,7 @@ Python, FastAPI, TypeScript, React, Next.js · RAG (Chroma, hybrid BM25 + vector
 
 ## Currently
 
-- Hardening the Shopify agent toward a live demo: Docker CI verification in progress, structured outputs, guardrail precision/recall measured on a holdout.
+- Hardening the Shopify agent toward a live demo: Docker build verified in CI, structured outputs, guardrail precision/recall measured on a holdout.
 - Open to Full-Stack AI Engineer / AI Engineer roles.
 
 📫 khanhdu1211@gmail.com · [LinkedIn](https://www.linkedin.com/in/khandu97/)
