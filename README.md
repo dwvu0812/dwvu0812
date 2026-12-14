@@ -1,39 +1,27 @@
-# Hi, I'm Khanh Du Vu 👋
+# Hi, I'm Khanh Du Vu
 
-**Full-Stack AI Engineer** — 5 years as a Software Engineer (frontend-strong,
-now building AI systems in production). I build AI that works in production,
-not just demos: RAG with real citations, agents with tool use, and the evals
-and observability that prove it.
+**Forward Deployed AI Engineer** — I deploy AI agents into real business workflows and measure whether they actually work: evals, guardrails, and observability included, not bolted on.
 
-Currently a Software Engineer at One Mount (Hanoi), building an AI
-meeting-notes product (web/app/desktop + FastAPI backend). On the side I
-ship public AI projects on real data, with measured evals.
+5 years as a Software Engineer. Currently at One Mount (Hanoi), building an AI meeting-notes product across web, app, desktop, and a FastAPI backend. In public, I ship AI systems against real data and report the measured scores — including the misses.
 
-## What I've built
+## What I've deployed
 
-| Project | What it is | Measured |
+| Project | The business problem | Measured |
 |---|---|---|
-| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Production-grade RAG chatbot (Vietnamese) — Chroma + Gemini, grounded answers with citations | 9 tests green in CI |
-| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | AI support agent running against a real Shopify dev store — hybrid vector + BM25 retrieval, deterministic order/size/shipping lookups, live order lookup with tracking, relevance-threshold refusal, guardrail layer (injection/PII rules wired into /chat; embedding-centroid eval pending Gemini free-tier quota) | 83 tests passing; eval 34 cases: 34/34 offline, 34/34 live; CI green |
-| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | LangGraph agent (7 nodes, tool use, state, retry) + MCP server exposing the same tools | 60 tests passing; eval 28 tickets: 27/28 live over HTTP |
-| [agent-observability](https://github.com/dwvu0812/agent-observability) | Production observability for an AI support agent — per-request tracing, token/cost/latency accounting, eval-as-dataset with LLM-as-judge, drift detection, versioned prompts, Langfuse-compatible export | 53 tests passing; eval 34 cases: 34/34 live (v1) — and a measured drift demo: removing one grounding paragraph drops it to 33/34 |
+| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | Shop support teams answer the same order/policy/size questions all day. This agent answers from the store's real catalog and policies, looks up live orders with tracking, and refuses instead of guessing when retrieval is weak | Live Shopify dev store, real test order; 101 tests; eval 34/34 offline and live; CI green |
+| [agent-observability](https://github.com/dwvu0812/agent-observability) | Once an agent is live, you need to know what it costs, where it's slow, and when quality drifts | Per-request tracing, token/cost/latency, eval-as-dataset, drift detection; 53 tests; eval 34/34 (v1), 33/34 after removing one grounding paragraph — drift you can measure |
+| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | Support workflows need state, retries, and tools other systems can call — exposed over MCP | 7-node LangGraph agent + MCP server; 60 tests; 27/28 live ticket eval |
+| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Vietnamese users need grounded answers with citations, not fluent guesses | Chroma + Gemini/OpenAI, cited answers, refusal on out-of-scope; 9 tests, CI green |
 
-All four run on **real data** (real Cotopaxi store catalog + policies —
-seed data isn't credible), and every README reports the measured eval
-score, including the misses and why they happened.
+All four run on real data — a real store catalog and policies, not seed data — because seed data isn't credible.
 
 ## Stack I actually use
 
-Python, FastAPI, TypeScript, React, Next.js · RAG (Chroma, hybrid
-BM25 + vector, RRF) · LangGraph, MCP · Gemini / OpenAI APIs ·
-Langfuse-style tracing, evals + LLM-as-judge · Docker, GitHub Actions,
-pytest.
+Python, FastAPI, TypeScript, React, Next.js · RAG (Chroma, hybrid BM25 + vector, RRF) · LangGraph, MCP · Gemini / OpenAI / Groq APIs · evals + LLM-as-judge, guardrails, tracing · Docker, GitHub Actions, pytest.
 
 ## Currently
 
-- Building portfolio proof from what real AI Engineer postings ask for —
-  the Shopify agent now runs against a real dev store with a real test
-  order, deterministic lookups, a guardrail layer, and a green CI.
-- Open to Full-Stack AI Engineer / AI Engineer roles.
+- Hardening the Shopify agent toward a live demo: Docker CI verification in progress, structured outputs, guardrail precision/recall measured on a holdout.
+- Open to Forward Deployed Engineer / AI Engineer roles.
 
 📫 khanhdu1211@gmail.com · [LinkedIn](https://www.linkedin.com/in/khandu97/)
