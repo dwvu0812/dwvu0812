@@ -1,6 +1,6 @@
 # Hi, I'm Khanh Du Vu
 
-**Forward Deployed AI Engineer** — I deploy AI agents into real business workflows and measure whether they actually work: evals, guardrails, and observability included, not bolted on.
+**Full-Stack AI Engineer** — I deploy AI agents into real business workflows and measure whether they actually work: evals, guardrails, and observability included, not bolted on.
 
 5 years as a Software Engineer. Currently at One Mount (Hanoi), building an AI meeting-notes product across web, app, desktop, and a FastAPI backend. In public, I ship AI systems against real data and report the measured scores — including the misses.
 
@@ -22,6 +22,6 @@ Python, FastAPI, TypeScript, React, Next.js · RAG (Chroma, hybrid BM25 + vector
 ## Currently
 
 - Hardening the Shopify agent toward a live demo: Docker CI verification in progress, structured outputs, guardrail precision/recall measured on a holdout.
-- Open to Forward Deployed Engineer / AI Engineer roles.
+- Open to Full-Stack AI Engineer / AI Engineer roles.
 
 📫 khanhdu1211@gmail.com · [LinkedIn](https://www.linkedin.com/in/khandu97/)
