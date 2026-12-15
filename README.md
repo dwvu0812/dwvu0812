@@ -8,12 +8,12 @@
 
 | Project | The business problem | Measured |
 |---|---|---|
-| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | Shop support teams answer the same order/policy/size questions all day. This agent answers from the store's real catalog and policies, looks up live orders with tracking, and refuses instead of guessing when retrieval is weak | Live Shopify dev store, real test order; 101 tests; eval 34/34 offline and live; CI green |
-| [agent-observability](https://github.com/dwvu0812/agent-observability) | Once an agent is live, you need to know what it costs, where it's slow, and when quality drifts | Per-request tracing, token/cost/latency, eval-as-dataset, drift detection; 53 tests; eval 34/34 (v1), 33/34 after removing one grounding paragraph — drift you can measure |
-| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | Support workflows need state, retries, and tools other systems can call — exposed over MCP | 7-node LangGraph agent + MCP server; 60 tests; 27/28 live ticket eval |
-| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Vietnamese users need grounded answers with citations, not fluent guesses | Chroma + Gemini/OpenAI, cited answers, refusal on out-of-scope; 9 tests, CI green |
+| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | Shop support teams answer the same order/policy/size questions all day. This agent answers from the store's real catalog and policies, looks up live orders with tracking, and refuses instead of guessing when retrieval is weak | Live Shopify dev store, real test order; 102 tests; eval 34/34 offline and live; structured `refused` flag on every decline path; CI green |
+| [agent-observability](https://github.com/dwvu0812/agent-observability) | Once an agent is live, you need to know what it costs, where it's slow, and when quality drifts | Per-request tracing, token/cost/latency, eval-as-dataset, drift detection; 54 tests; eval 34/34 (v1), 33/34 after removing one grounding paragraph — drift you can measure |
+| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | Support workflows need state, retries, and tools other systems can call — exposed over MCP | 7-node LangGraph agent + MCP server; 65 tests; 27/28 ticket eval, enforced as a CI regression gate (`--min-pass 27`) |
+| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Vietnamese users need grounded answers with citations, not fluent guesses | Chroma + Gemini/OpenAI, cited answers, structured `refused` flag on out-of-scope; 10 tests, CI green |
 
-All four run on real data — a real store catalog and policies, not seed data — because seed data isn't credible.
+All four run on real data — a real store catalog and policies, not seed data — because seed data isn't credible. All four share one API contract: a refusal is a structured `refused=true` with no citations, never something clients have to parse out of answer text.
 
 ## Stack I actually use
 
@@ -21,7 +21,7 @@ Python, FastAPI, TypeScript, React, Next.js · RAG (Chroma, hybrid BM25 + vector
 
 ## Currently
 
-- Hardening the Shopify agent toward a live demo: Docker build verified in CI, structured outputs, guardrail precision/recall measured on a holdout.
+- Hardening the Shopify agent toward a live demo: Docker build verified in CI, structured refusal contract shipped across all four repos, guardrail precision/recall on a holdout still to be measured — reported as not measured until it is.
 - Open to Full-Stack AI Engineer / AI Engineer roles.
 
 📫 khanhdu1211@gmail.com · [LinkedIn](https://www.linkedin.com/in/khandu97/)
