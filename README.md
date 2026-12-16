@@ -4,6 +4,8 @@
 
 5 years as a Software Engineer. Currently at One Mount (Hanoi), building an AI meeting-notes product across web, app, desktop, and a FastAPI backend. In public, I ship AI systems against real data and report the measured scores — including the misses.
 
+**[See my work in pictures → dwvu0812.github.io](https://dwvu0812.github.io/)**
+
 ## What I've deployed
 
 | Project | The business problem | Measured |
