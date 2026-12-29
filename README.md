@@ -10,10 +10,10 @@
 
 | Project | What it does | Measured |
 |---|---|---|
-| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | Answers shop questions from the store's real catalog and policies, looks up live orders with tracking, and refuses instead of guessing when retrieval is weak | Live Shopify dev store with a real test order; offline eval 34/34; 253 tests |
-| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | The same support workflow as an explicit LangGraph state machine, with guardrails before triage, human escalation, and an MCP server | Offline eval 28/28 with a CI regression gate; 163 tests |
-| [agent-observability](https://github.com/dwvu0812/agent-observability) | Per-request tracing, token/cost/latency tracking, eval datasets, drift detection, versioned prompts, and alerts for LLM agents | Live eval 34/34; 203 tests |
-| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Vietnamese RAG with hybrid BM25 + vector retrieval, accent folding, syllable bigrams, streaming, and prompt-injection guardrails | 152 tests |
+| [shopify-support-agent](https://github.com/dwvu0812/shopify-support-agent) | Answers shop questions from the store's real catalog and policies, looks up live orders with tracking, and refuses instead of guessing when retrieval is weak | Live Shopify dev store with a real test order; offline eval 34/34; 257 tests |
+| [langgraph-support-agent](https://github.com/dwvu0812/langgraph-support-agent) | The same support workflow as an explicit LangGraph state machine, with guardrails before triage, human escalation, and an MCP server | Offline eval 28/28 with a CI regression gate; 169 tests |
+| [agent-observability](https://github.com/dwvu0812/agent-observability) | Per-request tracing, token/cost/latency tracking, eval datasets, drift detection, versioned prompts, and alerts for LLM agents | Live eval 34/34; 207 tests |
+| [vietnamese-rag-chatbot](https://github.com/dwvu0812/vietnamese-rag-chatbot) | Vietnamese RAG with hybrid BM25 + vector retrieval, accent folding, syllable bigrams, streaming, and prompt-injection guardrails | 155 tests |
 | [prompt-guardrail-eval](https://github.com/dwvu0812/prompt-guardrail-eval) | Measures a prompt-injection guardrail instead of asserting it works, including per-rule attribution and prevalence sensitivity | 2,000-row test: precision 0.946, recall 0.895 — both self-set bars missed, reported as-is; 63 tests |
 
 Design rules across these systems: deterministic code owns facts and money-adjacent lookups; the LLM handles language. Weak retrieval means refusal or human handoff, not a confident guess. Security boundaries — rate limits, admin tokens, CORS, proxy headers — are validated at startup and covered by tests.
